@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steam Community :: Guías de Fighting Games | delacolinamaximo-dlc</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome para íconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            steam: {
+              bg: '#1b2838',
+              darker: '#171a21',
+              card: '#16202d',
+              cardHover: '#1f2e40',
+              panel: '#2a475e',
+              blue: '#66c0f4',
+              blueDark: '#1a9fff',
+              text: '#c7d5e0',
+              muted: '#8f98a0',
+              green: '#5c7e10',
+              greenHover: '#75b022',
+              gold: '#e5c158',
+              border: '#2f455c'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #1b2838;
+      color: #c7d5e0;
+      background-image: radial-gradient(circle at 50% 0%, #243b55 0%, #1b2838 55%);
+      min-height: 100vh;
+    }
+
+    /* Scrollbar estilo Steam */
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #171a21;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2a475e;
+      border-radius: 5px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #66c0f4;
+    }
+
+    /* Animaciones suaves */
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Estilo de botones Steam */
+    .btn-steam-green {
+      background: linear-gradient(to bottom, #75b022 5%, #588a1b 95%);
+      color: #d2efa9;
+      text-shadow: 1px 1px 0px rgba(0,0,0,0.3);
+      transition: all 0.15s ease;
+    }
+    .btn-steam-green:hover {
+      background: linear-gradient(to bottom, #8ed629 5%, #6aa621 95%);
+      color: #ffffff;
+    }
+
+    .btn-steam-blue {
+      background: rgba(103, 193, 245, 0.2);
+      color: #67c1f5;
+      border: 1px solid rgba(103, 193, 245, 0.3);
+      transition: all 0.15s ease;
+    }
+    .btn-steam-blue:hover {
+      background: #67c1f5;
+      color: #171a21;
+    }
+
+    /* Grilla Numpad interactiva */
+    .numpad-key {
+      transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .numpad-key:hover, .numpad-key.active-key {
+      transform: scale(1.04);
+      border-color: #66c0f4;
+      background-color: #2a475e;
+      box-shadow: 0 0 15px rgba(102, 192, 244, 0.25);
+    }
+  </style>
+</head>
+<body class="flex flex-col antialiased selection:bg-steam-blue selection:text-steam-darker">
+
+  <!-- BARRA SUPERIOR GLOBAL ESTILO STEAM -->
+  <header class="bg-steam-darker border-b border-steam-border sticky top-0 z-40 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+        <!-- Logo y Título -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('explore')">
+          <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-steam-blue to-blue-700 flex items-center justify-center text-steam-darker shadow-md">
+            <i class="fa-solid fa-gamepad text-xl"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-white font-extrabold tracking-wide text-lg sm:text-xl">STEAM <span class="text-steam-blue font-normal">FGC</span></span>
+              <span class="hidden sm:inline-block text-[11px] uppercase tracking-wider bg-steam-panel text-steam-blue px-2 py-0.5 rounded font-semibold">Comunidad</span>
+            </div>
+            <p class="text-xs text-steam-muted">Guías de Juegos de Pelea, Combos &amp; Rangos</p>
+          </div>
+        </div>
+
+        <!-- Perfil del Autor y Botón Principal -->
+        <div class="flex items-center gap-3">
+          <div class="hidden md:flex items-center gap-2.5 bg-steam-card border border-steam-border px-3 py-1.5 rounded-lg">
+            <div class="w-7 h-7 rounded bg-gradient-to-tr from-emerald-500 to-steam-blue p-0.5">
+              <div class="w-full h-full bg-steam-darker rounded-sm flex items-center justify-center text-xs font-bold text-white">
+                DC
+              </div>
+            </div>
+            <div class="leading-tight">
+              <div class="text-xs font-semibold text-steam-blue">delacolinamaximo-dlc</div>
+              <div class="text-[10px] text-emerald-400 flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span> En línea • Ranked
+              </div>
+            </div>
+          </div>
+
+          <button onclick="openCreateModal()" class="btn-steam-green px-3.5 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 shadow cursor-pointer">
+            <i class="fa-solid fa-plus"></i>
+            <span>Nueva Guía</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Pestañas de Navegación estilo Steam Community -->
+      <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto pb-0 pt-1 text-sm font-medium border-t border-steam-border/50">
+        <button id="tab-explore" onclick="switchTab('explore')" class="nav-tab px-4 py-2.5 border-b-2 border-steam-blue text-white whitespace-nowrap flex items-center gap-2 transition">
+          <i class="fa-solid fa-book-open text-steam-blue"></i> Explorar Guías
+          <span id="guides-count-badge" class="bg-steam-panel text-steam-blue text-xs px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+        <button id="tab-numpad" onclick="switchTab('numpad')" class="nav-tab px-4 py-2.5 border-b-2 border-transparent text-steam-muted hover:text-white whitespace-nowrap flex items-center gap-2 transition">
+          <i class="fa-solid fa-keyboard text-steam-blue"></i> Notación Numérica (Numpad)
+        </button>
+        <button id="tab-stats" onclick="switchTab('stats')" class="nav-tab px-4 py-2.5 border-b-2 border-transparent text-steam-muted hover:text-white whitespace-nowrap flex items-center gap-2 transition">
+          <i class="fa-solid fa-trophy text-steam-gold"></i> Mis Rangos Steam
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- =========================================================
+         VISTA 1: EXPLORAR GUÍAS (PORTADA ESTILO STEAM COMMUNITY)
+         ========================================================= -->
+    <section id="view-explore" class="fade-in space-y-6">
+      <!-- Banner de Bienvenida -->
+      <div class="bg-gradient-to-r from-steam-card via-[#1e3246] to-steam-card border border-steam-border rounded-xl p-5 sm:p-6 shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div class="space-y-1.5 max-w-2xl">
+          <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-steam-blue bg-steam-darker/70 px-2.5 py-1 rounded-md border border-steam-border">
+            <i class="fa-solid fa-fire text-orange-400"></i> Archivo Personal de Estrategia &amp; Combos
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            Guías de la Comunidad — Fighting Games
+          </h1>
+          <p class="text-sm text-steam-text leading-relaxed">
+            Apuntes técnicos, rutas óptimas de combos, control de neutral y consejos de rango basados en mi experiencia competitiva en Steam. ¿No entendés los números como <code class="bg-steam-darker text-steam-blue px-1.5 py-0.5 rounded font-mono text-xs">236P</code> o <code class="bg-steam-darker text-steam-blue px-1.5 py-0.5 rounded font-mono text-xs">623HP</code>? Revisá la pestaña de <button onclick="switchTab('numpad')" class="text-steam-blue underline hover:text-white font-medium">Notación Numérica</button>.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 w-full md:w-auto">
+          <button onclick="switchTab('numpad')" class="btn-steam-blue flex-1 md:flex-initial px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-2">
+            <i class="fa-solid fa-compass"></i> Ver Diccionario Numpad
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de Filtros y Búsqueda -->
+      <div class="bg-steam-card border border-steam-border rounded-xl p-4 shadow space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <!-- Buscador -->
+          <div class="md:col-span-5 relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-steam-muted text-sm"></i>
+            <input
+              type="text"
+              id="search-input"
+              oninput="renderGuides()"
+              placeholder="Buscar por personaje, juego, combo o título..."
+              class="w-full bg-steam-darker border border-steam-border focus:border-steam-blue rounded-lg pl-10 pr-4 py-2 text-sm text-white placeholder-steam-muted outline-none transition"
+            />
+          </div>
+
+          <!-- Filtro por Juego -->
+          <div class="md:col-span-4">
+            <select
+              id="filter-game"
+              onchange="renderGuides()"
+              class="w-full bg-steam-darker border border-steam-border focus:border-steam-blue rounded-lg px-3.5 py-2 text-sm text-white outline-none transition cursor-pointer"
+            >
+              <option value="ALL">Todos los juegos</option>
+            </select>
+          </div>
+
+          <!-- Filtro por Categoría -->
+          <div class="md:col-span-3">
+            <select
+              id="filter-category"
+              onchange="renderGuides()"
+              class="w-full bg-steam-darker border border-steam-border focus:border-steam-blue rounded-lg px-3.5 py-2 text-sm text-white outline-none transition cursor-pointer"
+            >
+              <option value="ALL">Todas las categorías</option>
+              <option value="Combos">Combos y Rutas</option>
+              <option value="Fundamentos">Fundamentos y Neutral</option>
+              <option value="Frame Data">Frame Data y Castigos</option>
+              <option value="Matchups">Matchups y Defensa</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Pills rápidos de juegos -->
+        <div id="quick-game-pills" class="flex flex-wrap items-center gap-2 pt-1">
+          <!-- Se llena dinámicamente con JS -->
+        </div>
+      </div>
+
+      <!-- Grilla de Tarjetas de Guías -->
+      <div id="guides-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-5">
+        <!-- Renderizado dinámico -->
+      </div>
+
+      <!-- Estado Vacío -->
+      <div id="empty-state" class="hidden bg-steam-card border border-steam-border rounded-xl p-10 text-center space-y-3">
+        <i class="fa-solid fa-ghost text-4xl text-steam-muted"></i>
+        <h3 class="text-lg font-bold text-white">No se encontraron guías con esos filtros</h3>
+        <p class="text-sm text-steam-muted max-w-md mx-auto">Probá limpiando el buscador o creá una nueva guía para este juego o personaje.</p>
+        <button onclick="resetFilters()" class="btn-steam-blue px-4 py-2 rounded-lg text-sm font-medium mt-2">
+          Limpiar filtros
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VISTA 2: DETALLE DE UNA GUÍA (ARTÍCULO COMPLETO ESTILO STEAM)
+         ========================================================= -->
+    <section id="view-detail" class="hidden fade-in space-y-6">
+      <!-- Botón Volver -->
+      <div class="flex items-center justify-between flex-wrap gap-3">
+        <button onclick="switchTab('explore')" class="btn-steam-blue px-3.5 py-2 rounded-lg text-sm font-medium flex items-center gap-2">
+          <i class="fa-solid fa-arrow-left"></i> Volver a todas las guías
+        </button>
+
+        <div class="flex items-center gap-2">
+          <button id="detail-edit-btn" class="bg-steam-card hover:bg-steam-panel border border-steam-border text-steam-text px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-pen-to-square text-steam-blue"></i> Editar Guía
+          </button>
+          <button id="detail-delete-btn" class="bg-red-950/50 hover:bg-red-900/70 border border-red-800/60 text-red-300 px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-trash"></i> Eliminar
+          </button>
+        </div>
+      </div>
+
+      <!-- Cabecera del Artículo Estilo Steam Guide -->
+      <div id="detail-header" class="rounded-xl border border-steam-border overflow-hidden shadow-xl bg-steam-card">
+        <!-- Se llena dinámicamente -->
+      </div>
+
+      <!-- Cuerpo del Artículo + Índice Lateral -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Columna Principal del Contenido (8 cols) -->
+        <div id="detail-content" class="lg:col-span-8 space-y-6">
+          <!-- Se llena dinámicamente -->
+        </div>
+
+        <!-- Barra Lateral Estilo Steam (4 cols) -->
+        <aside class="lg:col-span-4 space-y-5 lg:sticky lg:top-28">
+          <!-- Tarjeta de Valoración Steam -->
+          <div class="bg-steam-card border border-steam-border rounded-xl p-4 shadow space-y-3">
+            <div class="text-xs uppercase tracking-wider text-steam-muted font-semibold">Valoración de la Guía</div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1 text-steam-gold text-lg">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <span id="detail-votes-count" class="text-xs text-steam-muted">48 valoraciones</span>
+            </div>
+            <div class="flex gap-2 pt-1">
+              <button id="btn-upvote" onclick="upvoteCurrentGuide()" class="flex-1 btn-steam-blue py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-thumbs-up"></i> ¡Útil!
+              </button>
+              <button onclick="copyGuideSummary()" class="flex-1 bg-steam-darker hover:bg-steam-panel border border-steam-border text-steam-text py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+                <i class="fa-solid fa-share-nodes"></i> Copiar resumen
+              </button>
+            </div>
+          </div>
+
+          <!-- Índice de la Guía -->
+          <div class="bg-steam-card border border-steam-border rounded-xl p-4 shadow space-y-2.5">
+            <div class="text-xs uppercase tracking-wider text-steam-blue font-bold border-b border-steam-border pb-2">
+              Índice de la Guía
+            </div>
+            <ul class="space-y-1.5 text-sm">
+              <li><a href="#sec-overview" class="text-steam-text hover:text-steam-blue flex items-center gap-2 transition"><span class="text-steam-blue">1.</span> Plan de Juego y Resumen</a></li>
+              <li><a href="#sec-combos" class="text-steam-text hover:text-steam-blue flex items-center gap-2 transition"><span class="text-steam-blue">2.</span> Rutas de Combos (Inputs)</a></li>
+              <li><a href="#sec-tips" class="text-steam-text hover:text-steam-blue flex items-center gap-2 transition"><span class="text-steam-blue">3.</span> Claves para Subir de Rango</a></li>
+            </ul>
+          </div>
+
+          <!-- Mini Referencia Rápida Numpad -->
+          <div class="bg-steam-card border border-steam-border rounded-xl p-4 shadow space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs uppercase tracking-wider text-steam-muted font-bold">Referencia Rápida</span>
+              <button onclick="switchTab('numpad')" class="text-xs text-steam-blue hover:underline">Ver completa →</button>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 max-w-[165px] mx-auto text-center font-mono text-xs font-bold">
+              <div class="bg-steam-darker border border-steam-border p-2 rounded">7 ↖</div>
+              <div class="bg-steam-darker border border-steam-border p-2 rounded">8 ↑</div>
+              <div class="bg-steam-darker border border-steam-border p-2 rounded">9 ↗</div>
+              <div class="bg-steam-darker border border-steam-border p-2 rounded">4 ←</div>
+              <div class="bg-steam-panel border border-steam-blue text-white p-2 rounded">5 ●</div>
+              <div class="bg-steam-darker border border-steam-border p-2 rounded">6 →</div>
+              <div class="bg-steam-darker border border-steam-border p-2 rounded">1 ↙</div>
+              <div class="bg-steam-darker border border-steam-border p-2 rounded">2 ↓</div>
+              <div class="bg-steam-darker border border-steam-border p-2 rounded">3 ↘</div>
+            </div>
+            <p class="text-[11px] text-steam-muted text-center">Siempre asumiendo que tu personaje mira hacia la derecha (P1).</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VISTA 3: SISTEMA DE NOTACIÓN NUMÉRICA (NUMPAD NOTATION)
+         ========================================================= -->
+    <section id="view-numpad" class="hidden fade-in space-y-6">
+      <div class="bg-steam-card border border-steam-border rounded-xl p-6 shadow-lg space-y-6">
+        <div class="border-b border-steam-border pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-steam-blue">Estándar de la Comunidad FGC</span>
+            <h2 class="text-2xl font-extrabold text-white mt-0.5">El Sistema de Notación Numérica (Numpad Notation)</h2>
+          </div>
+          <span class="text-xs bg-steam-darker border border-steam-border px-3 py-1.5 rounded-lg text-steam-muted">
+            <i class="fa-solid fa-circle-info text-steam-blue mr-1"></i> Basado en el teclado numérico estándar
+          </span>
+        </div>
+
+        <!-- Bloque Principal: Teclado Interactivo + Explicación (Igual a tu imagen de referencia) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Grilla 3x3 Interactiva -->
+          <div class="lg:col-span-5 flex flex-col items-center">
+            <div class="bg-steam-darker p-4 rounded-2xl border-2 border-steam-border shadow-inner w-full max-w-[300px]">
+              <div class="grid grid-cols-3 gap-2.5">
+                <button onclick="selectNumpadKey(7)" id="nkey-7" class="numpad-key aspect-square bg-steam-card border-2 border-steam-border rounded-xl flex flex-col items-center justify-center cursor-pointer">
+                  <span class="text-2xl font-extrabold text-white font-mono">7</span>
+                  <span class="text-lg text-steam-blue leading-none mt-1">↖</span>
+                </button>
+                <button onclick="selectNumpadKey(8)" id="nkey-8" class="numpad-key aspect-square bg-steam-card border-2 border-steam-border rounded-xl flex flex-col items-center justify-center cursor-pointer">
+                  <span class="text-2xl font-extrabold text-white font-mono">8</span>
+                  <span class="text-lg text-steam-blue leading-none mt-1">↑</span>
+                </button>
+                <button onclick="selectNumpadKey(9)" id="nkey-9" class="numpad-key aspect-square bg-steam-card border-2 border-steam-border rounded-xl flex flex-col items-center justify-center cursor-pointer">
+                  <span class="text-2xl font-extrabold text-white font-mono">9</span>
+                  <span class="text-lg text-steam-blue leading-none mt-1">↗</span>
+                </button>
+
+                <button onclick="selectNumpadKey(4)" id="nkey-4" class="numpad-key aspect-square bg-steam-card border-2 border-steam-border rounded-xl flex flex-col items-center justify-center cursor-pointer">
+                  <span class="text-2xl font-extrabold text-white font-mono">4</span>
+                  <span class="text-lg text-steam-blue leading-none mt-1">←</span>
+                </button>
+                <button onclick="selectNumpadKey(5)" id="nkey-5" class="numpad-key active-key aspect-square bg-steam-card border-2 border-steam-border rounded-xl flex flex-col items-center justify-center cursor-pointer">
+                  <span class="text-2xl font-extrabold text-white font-mono">5</span>
+                  <span class="text-sm text-steam-gold leading-none mt-1">●</span>
+                </button>
+                <button onclick="selectNumpadKey(6)" id="nkey-6" class="numpad-key aspect-square bg-steam-card border-2 border-steam-border rounded-xl flex flex-col items-center justify-center cursor-pointer">
+                  <span class="text-2xl font-extrabold text-white font-mono">6</span>
+                  <span class="text-lg text-steam-blue leading-none mt-1">→</span>
+                </button>
+
+                <button onclick="selectNumpadKey(1)" id="nkey-1" class="numpad-key aspect-square bg-steam-card border-2 border-steam-border rounded-xl flex flex-col items-center justify-center cursor-pointer">
+                  <span class="text-2xl font-extrabold text-white font-mono">1</span>
+                  <span class="text-lg text-steam-blue leading-none mt-1">↙</span>
+                </button>
+                <button onclick="selectNumpadKey(2)" id="nkey-2" class="numpad-key aspect-square bg-steam-card border-2 border-steam-border rounded-xl flex flex-col items-center justify-center cursor-pointer">
+                  <span class="text-2xl font-extrabold text-white font-mono">2</span>
+                  <span class="text-lg text-steam-blue leading-none mt-1">↓</span>
+                </button>
+                <button onclick="selectNumpadKey(3)" id="nkey-3" class="numpad-key aspect-square bg-steam-card border-2 border-steam-border rounded-xl flex flex-col items-center justify-center cursor-pointer">
+                  <span class="text-2xl font-extrabold text-white font-mono">3</span>
+                  <span class="text-lg text-steam-blue leading-none mt-1">↘</span>
+                </button>
+              </div>
+            </div>
+            <span class="text-xs text-steam-muted mt-2.5"><i class="fa-solid fa-hand-pointer mr-1 text-steam-blue"></i> Hacé clic en cualquier número para ver su función</span>
+          </div>
+
+          <!-- Explicación Detallada -->
+          <div class="lg:col-span-7 space-y-4">
+            <div id="numpad-detail-box" class="bg-steam-darker border-l-4 border-steam-blue rounded-r-xl p-4 shadow">
+              <div class="flex items-center gap-3">
+                <span id="nd-badge" class="w-10 h-10 rounded-lg bg-steam-panel text-white font-mono font-extrabold text-xl flex items-center justify-center">5</span>
+                <div>
+                  <h3 id="nd-title" class="text-lg font-bold text-white">5 = Posición Neutral (Neutral)</h3>
+                  <p id="nd-desc" class="text-sm text-steam-text">Significa que no presionás ninguna dirección y dejás el stick o pad en el centro.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-2.5 text-sm text-steam-text leading-relaxed bg-steam-darker/50 p-4 rounded-xl border border-steam-border">
+              <p>
+                El sistema de notación numérica se basa en la disposición de los números del <strong class="text-white">teclado numérico (Numpad)</strong> de una computadora estándar.
+              </p>
+              <ul class="space-y-1.5 text-xs sm:text-sm">
+                <li><strong class="text-steam-blue font-mono">1</strong> = Presionar abajo y atrás al mismo tiempo (agachado cubriendo).</li>
+                <li><strong class="text-steam-blue font-mono">2</strong> = Presionar abajo (agachado).</li>
+                <li><strong class="text-steam-blue font-mono">5</strong> = Posición neutral (sin tocar direcciones).</li>
+                <li><strong class="text-steam-blue font-mono">6</strong> = Presionar adelante (hacia el rival, asumiendo lado izquierdo P1).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Movimientos Especiales Comunes (Basado en la parte inferior de tu imagen) -->
+        <div class="pt-4 border-t border-steam-border space-y-4">
+          <h3 class="text-lg font-extrabold text-white flex items-center gap-2">
+            <i class="fa-solid fa-bolt text-steam-gold"></i> Movimientos Especiales Comunes (Common Fighting Game Inputs)
+          </h3>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Dragon Punch -->
+            <div class="bg-steam-darker border border-steam-border rounded-xl p-4 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-white font-bold text-sm">Dragon Punch (DP / Shoryuken)</div>
+                <div class="text-xs text-steam-muted">Adelante, Abajo, Diagonal Abajo-Adelante</div>
+              </div>
+              <div class="flex items-center gap-1.5 font-mono font-bold text-sm">
+                <span class="bg-steam-panel text-white px-2.5 py-1.5 rounded border border-steam-blue/40">6 →</span>
+                <span class="bg-steam-panel text-white px-2.5 py-1.5 rounded border border-steam-blue/40">2 ↓</span>
+                <span class="bg-steam-panel text-white px-2.5 py-1.5 rounded border border-steam-blue/40">3 ↘</span>
+              </div>
+            </div>
+
+            <!-- Reverse Dragon Punch -->
+            <div class="bg-steam-darker border border-steam-border rounded-xl p-4 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-white font-bold text-sm">Reverse Dragon Punch</div>
+                <div class="text-xs text-steam-muted">Atrás, Abajo, Diagonal Abajo-Atrás</div>
+              </div>
+              <div class="flex items-center gap-1.5 font-mono font-bold text-sm">
+                <span class="bg-steam-panel text-white px-2.5 py-1.5 rounded border border-steam-blue/40">4 ←</span>
+                <span class="bg-steam-panel text-white px-2.5 py-1.5 rounded border border-steam-blue/40">2 ↓</span>
+                <span class="bg-steam-panel text-white px-2.5 py-1.5 rounded border border-steam-blue/40">1 ↙</span>
+              </div>
+            </div>
+
+            <!-- Quarter Circle Forward -->
+            <div class="bg-steam-darker border border-steam-border rounded-xl p-4 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-white font-bold text-sm">Quarter Circle Forward (QCF)</div>
+                <div class="text-xs text-steam-muted">Cuarto de círculo adelante (Hadouken)</div>
+              </div>
+              <div class="flex items-center gap-1.5 font-mono font-bold text-sm">
+                <span class="bg-steam-panel text-white px-2.5 py-1.5 rounded border border-steam-blue/40">2 ↓</span>
+                <span class="bg-steam-panel text-white px-2.5 py-1.5 rounded border border-steam-blue/40">3 ↘</span>
+                <span class="bg-steam-panel text-white px-2.5 py-1.5 rounded border border-steam-blue/40">6 →</span>
+              </div>
+            </div>
+
+            <!-- Quarter Circle Back -->
+            <div class="bg-steam-darker border border-steam-border rounded-xl p-4 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-white font-bold text-sm">Quarter Circle Back (QCB)</div>
+                <div class="text-xs text-steam-muted">Cuarto de círculo atrás (Tatsumaki)</div>
+              </div>
+              <div class="flex items-center gap-1.5 font-mono font-bold text-sm">
+                <span class="bg-steam-panel text-white px-2.5 py-1.5 rounded border border-steam-blue/40">2 ↓</span>
+                <span class="bg-steam-panel text-white px-2.5 py-1.5 rounded border border-steam-blue/40">1 ↙</span>
+                <span class="bg-steam-panel text-white px-2.5 py-1.5 rounded border border-steam-blue/40">4 ←</span>
+              </div>
+            </div>
+
+            <!-- Half Circle Forward -->
+            <div class="bg-steam-darker border border-steam-border rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="text-white font-bold text-sm">Half Circle Forward (HCF)</div>
+                <div class="text-xs text-steam-muted">Media luna hacia adelante</div>
+              </div>
+              <div class="flex flex-wrap items-center gap-1 font-mono font-bold text-xs">
+                <span class="bg-steam-panel text-white px-2 py-1 rounded">4 ←</span>
+                <span class="bg-steam-panel text-white px-2 py-1 rounded">1 ↙</span>
+                <span class="bg-steam-panel text-white px-2 py-1 rounded">2 ↓</span>
+                <span class="bg-steam-panel text-white px-2 py-1 rounded">3 ↘</span>
+                <span class="bg-steam-panel text-white px-2 py-1 rounded">6 →</span>
+              </div>
+            </div>
+
+            <!-- Half Circle Back -->
+            <div class="bg-steam-darker border border-steam-border rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="text-white font-bold text-sm">Half Circle Back (HCB)</div>
+                <div class="text-xs text-steam-muted">Media luna hacia atrás</div>
+              </div>
+              <div class="flex flex-wrap items-center gap-1 font-mono font-bold text-xs">
+                <span class="bg-steam-panel text-white px-2 py-1 rounded">6 →</span>
+                <span class="bg-steam-panel text-white px-2 py-1 rounded">3 ↘</span>
+                <span class="bg-steam-panel text-white px-2 py-1 rounded">2 ↓</span>
+                <span class="bg-steam-panel text-white px-2 py-1 rounded">1 ↙</span>
+                <span class="bg-steam-panel text-white px-2 py-1 rounded">4 ←</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botones de Ataque -->
+        <div class="pt-4 border-t border-steam-border space-y-3">
+          <h3 class="text-base font-extrabold text-white">Abreviaturas de Botones de Ataque</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            <div class="bg-steam-darker p-3 rounded-lg border border-steam-border">
+              <span class="inline-block px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-mono font-bold mb-1">L / LP / LK</span>
+              <p class="text-steam-muted">Golpe / Patada Débil (Light). Rápido, ideal para presionar.</p>
+            </div>
+            <div class="bg-steam-darker p-3 rounded-lg border border-steam-border">
+              <span class="inline-block px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono font-bold mb-1">M / MP / MK</span>
+              <p class="text-steam-muted">Golpe / Patada Media (Medium). Buen alcance en neutral.</p>
+            </div>
+            <div class="bg-steam-darker p-3 rounded-lg border border-steam-border">
+              <span class="inline-block px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono font-bold mb-1">H / HP / HK / HS</span>
+              <p class="text-steam-muted">Golpe Fuerte (Heavy / Slash). Alto daño y castigos.</p>
+            </div>
+            <div class="bg-steam-darker p-3 rounded-lg border border-steam-border">
+              <span class="inline-block px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-mono font-bold mb-1">S / D / jc.</span>
+              <p class="text-steam-muted">Especial / Dust / Jump Cancel (cancelar con salto).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VISTA 4: MIS RANGOS EN STEAM (VITRINA DE PERFIL)
+         ========================================================= -->
+    <section id="view-stats" class="hidden fade-in space-y-6">
+      <div class="bg-steam-card border border-steam-border rounded-xl p-6 shadow-lg space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-steam-border pb-4">
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-steam-blue to-emerald-500 p-0.5 shadow-lg">
+              <div class="w-full h-full bg-steam-darker rounded-[10px] flex items-center justify-center text-xl font-extrabold text-white">
+                DC
+              </div>
+            </div>
+            <div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-white">delacolinamaximo-dlc</h2>
+              <p class="text-xs sm:text-sm text-steam-muted">Vitrina de Rangos Alcanzados en Steam &amp; Personajes Principales</p>
+            </div>
+          </div>
+          <button onclick="openCreateModal()" class="btn-steam-green px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold self-start sm:self-auto">
+            + Añadir Juego / Rango
+          </button>
+        </div>
+
+        <div id="ranks-showcase-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Renderizado dinámico basado en las guías cargadas -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       MODAL PARA CREAR / EDITAR UNA GUÍA
+       ========================================================= -->
+  <div id="guide-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-steam-card border border-steam-border rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden my-8">
+      <div class="bg-steam-darker px-6 py-4 border-b border-steam-border flex items-center justify-between">
+        <h3 id="modal-title" class="text-lg font-extrabold text-white flex items-center gap-2">
+          <i class="fa-solid fa-scroll text-steam-blue"></i> Publicar Nueva Guía de Comunidad
+        </h3>
+        <button onclick="closeCreateModal()" class="text-steam-muted hover:text-white text-lg p-1">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="guide-form" onsubmit="saveGuide(event)" class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+        <input type="hidden" id="edit-guide-id" value="" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-steam-blue uppercase mb-1">Juego de Pelea *</label>
+            <input type="text" id="form-game" required placeholder="Ej: Street Fighter 6, Tekken 8, KOF XV..." class="w-full bg-steam-darker border border-steam-border focus:border-steam-blue rounded-lg px-3.5 py-2 text-sm text-white outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-steam-blue uppercase mb-1">Tu Rango en Steam *</label>
+            <input type="text" id="form-rank" required placeholder="Ej: Master, Tekken King, Celestial..." class="w-full bg-steam-darker border border-steam-border focus:border-steam-blue rounded-lg px-3.5 py-2 text-sm text-white outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-steam-blue uppercase mb-1">Personaje / Main *</label>
+            <input type="text" id="form-character" required placeholder="Ej: Ryu, Kazuya, Sol Badguy..." class="w-full bg-steam-darker border border-steam-border focus:border-steam-blue rounded-lg px-3.5 py-2 text-sm text-white outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-steam-blue uppercase mb-1">Categoría *</label>
+            <select id="form-category" class="w-full bg-steam-darker border border-steam-border focus:border-steam-blue rounded-lg px-3.5 py-2 text-sm text-white outline-none">
+              <option value="Combos">Combos y Rutas</option>
+              <option value="Fundamentos">Fundamentos y Neutral</option>
+              <option value="Frame Data">Frame Data y Castigos</option>
+              <option value="Matchups">Matchups y Defensa</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-steam-blue uppercase mb-1">Título de la Guía *</label>
+          <input type="text" id="form-title" required placeholder="Ej: Guía definitiva de presión, okizeme y combos óptimos en esquina" class="w-full bg-steam-darker border border-steam-border focus:border-steam-blue rounded-lg px-3.5 py-2 text-sm text-white outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-steam-blue uppercase mb-1">Plan de Juego / Resumen *</label>
+          <textarea id="form-summary" rows="3" required placeholder="Explicá la estrategia general del personaje, sus fortalezas en neutral y cómo encarar las rondas..." class="w-full bg-steam-darker border border-steam-border focus:border-steam-blue rounded-lg px-3.5 py-2 text-sm text-white outline-none"></textarea>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-xs font-semibold text-steam-blue uppercase">Combos en Notación Numérica (1 por línea)</label>
+            <span class="text-[11px] text-steam-muted">Formato: <code class="text-steam-blue">Situación | Notación | Daño</code></span>
+          </div>
+          <textarea id="form-combos" rows="4" placeholder="BnB Midscreen | 2MK > 236HP > 623HP | 3200 dmg&#10;Castigo en Esquina | 5HP > 214MP > 236236P | 4850 dmg" class="w-full bg-steam-darker border border-steam-border focus:border-steam-blue rounded-lg px-3.5 py-2 text-xs font-mono text-white outline-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-steam-blue uppercase mb-1">Consejos Clave (1 por línea)</label>
+          <textarea id="form-tips" rows="3" placeholder="No abuses de los movimientos inseguros en bloqueo (-10f o más).&#10;Usá 2MP para confirmar hits a media distancia." class="w-full bg-steam-darker border border-steam-border focus:border-steam-blue rounded-lg px-3.5 py-2 text-sm text-white outline-none"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-3 border-t border-steam-border">
+          <button type="button" onclick="closeCreateModal()" class="px-4 py-2 rounded-lg text-sm font-medium text-steam-muted hover:text-white transition">
+            Cancelar
+          </button>
+          <button type="submit" class="btn-steam-green px-5 py-2 rounded-lg text-sm font-bold shadow">
+            <i class="fa-solid fa-check mr-1"></i> Guardar Guía
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- NOTIFICACIÓN TOAST FLOTANTE -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-steam-darker border border-steam-blue text-white px-4 py-3 rounded-xl shadow-2xl text-sm flex items-center gap-2.5">
+    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="toast-msg">Acción completada</span>
+  </div>
+
+  <!-- PIE DE PÁGINA ESTILO STEAM -->
+  <footer class="bg-steam-darker border-t border-steam-border mt-12 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-steam-muted">
+      <div class="flex items-center gap-2">
+        <i class="fa-brands fa-steam text-lg text-steam-blue"></i>
+        <span>Steam FGC Community Guides • Creado por <strong class="text-white">delacolinamaximo-dlc</strong></span>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <button onclick="exportGuidesJSON()" class="hover:text-steam-blue transition flex items-center gap-1 cursor-pointer">
+          <i class="fa-solid fa-download"></i> Exportar respaldo JSON
+        </button>
+        <span>•</span>
+        <button onclick="resetDefaultGuides()" class="hover:text-rose-400 transition flex items-center gap-1 cursor-pointer">
+          <i class="fa-solid fa-rotate-left"></i> Restaurar ejemplos
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       LÓGICA JAVASCRIPT DE LA APLICACIÓN
+       ========================================================= -->
+  <script>
+    // Datos iniciales de ejemplo (Guías realistas de Fighting Games)
+    const DEFAULT_GUIDES = [
+      {
+        id: 'sf6-ryu-master',
+        game: 'Street Fighter 6',
+        rank: 'Master (1650 MR)',
+        character: 'Ryu',
+        category: 'Combos',
+        title: 'Ryu Master Guide: Neutral sólido, Drive Rush y Rutas Óptimas de Daño',
+        summary: 'Ryu en SF6 premia muchísimo la paciencia y los fundamentos. La clave para llegar a Master es controlar el espacio con 5HP y Hadoukens, confirmar golpes medios con Drive Rush Cancel y aprovechar el Denjin Charge para convertir cualquier toque en más de 50% de vida.',
+        votes: 142,
+        updatedAt: 'Actualizado recientemente',
+        accent: 'from-blue-600 to-cyan-500',
+        combos: [
+          { label: 'BnB Midscreen (Sin barra)', notation: '2MP > 2MP > 214LK', damage: '2,140 dmg' },
+          { label: 'Confirm Drive Rush (Estándar)', notation: '2MK > DRC > 5MP > 4HP > 214HP', damage: '3,180 dmg' },
+          { label: 'Castigo Punish Counter (Con Denjin)', notation: '5HK (PC) > 5HP > DRC > 5HP > 4HP > 236HP (Denjin) > 236236K', damage: '5,620 dmg' }
+        ],
+        tips: [
+          'Usá 2MP como tu herramienta principal para frenar avances y confirmar Drive Rush.',
+          'No gastes todo tu Drive Gauge en un combo si no mata; quedarse en Burnout contra personajes con buena presión es letal.',
+          'En esquina, después de un lanzamiento (Throw), podés hacer shimmy caminando ligeramente hacia atrás (4) para castigar el tech del rival con 5HP.'
+        ]
+      },
+      {
+        id: 'ggst-sol-celestial',
+        game: 'Guilty Gear -Strive-',
+        rank: 'Celestial Floor',
+        character: 'Sol Badguy',
+        category: 'Fundamentos',
+        title: 'Dominando el Neutral y Strike/Throw con Sol Badguy en Celestial',
+        summary: 'Sol es una máquina de presión a corta distancia gracias a sus botones con ventaja en bloqueo como Close Slash (c.S) y 5K. Esta guía cubre cómo entrar sin regalar turnos y cómo estructurar tu ofensiva usando Roman Cancels.',
+        votes: 98,
+        updatedAt: 'Destacado de la Comunidad',
+        accent: 'from-red-600 to-orange-500',
+        combos: [
+          { label: 'Confirm Básico a corta distancia', notation: 'c.S > 2S > 5HS > 236KK', damage: '165 dmg' },
+          { label: 'Anti-Aéreo 6P Counter Hit', notation: '6P (CH) > 214K > 5K > 6S > 236KK', damage: '182 dmg' },
+          { label: 'Wallbreak con Red Roman Cancel', notation: 'c.S > 6HS > 236K > 66RRC > 5K > jc.9S > jc.9HS > 214K', damage: '245 dmg (Wallbreak)' }
+        ],
+        tips: [
+          '6P es tu mejor amigo contra saltos y ataques altos horizontales: tiene invulnerabilidad superior desde los primeros frames.',
+          'Variá entre c.S > Throw y c.S > 2S (Frame Trap) para abrir defensas cerradas.',
+          'Guardá 50% de Tension para hacer Roman Cancel defensivo (YRC) o asegurar el Wallbreak y ganar Positive Bonus.'
+        ]
+      },
+      {
+        id: 'dbfz-gogeta-living',
+        game: 'Dragon Ball FighterZ',
+        rank: 'Living Legend / Angel',
+        character: 'Gogeta SSJ4',
+        category: 'Combos',
+        title: 'Rutas Óptimas, Rejumps y Mixups con Gogeta SSJ4 en Point',
+        summary: 'Gogeta SSJ4 domina el combate cuerpo a cuerpo con sus normals de doble golpe, escalera de overheads y su mecánica de niveles para el Big Bang Kamehameha x100. Ideal para jugarlo de Point con dos asistencias que cubran pantalla completa.',
+        votes: 116,
+        updatedAt: 'Guía Competitiva',
+        accent: 'from-amber-500 to-rose-600',
+        combos: [
+          { label: 'BnB Universal Midscreen', notation: '2M > 5M > jc.9M > 9L > 9L > 2H > SD > 9M > 9L > 9L > 2H > jc.9L > 9L > 9S > 236M', damage: '4,350 dmg' },
+          { label: 'Combo en Esquina con Asistencia', notation: '2M > 5M > 5H > 236S > Assist > 2M > 5H > jc.9M > 9H > 214M', damage: '5,480 dmg' }
+        ],
+        tips: [
+          'Usá 6H (el segundo golpe overhead) cubierto con una asistencia para forzar un 50/50 real entre bajo (2L) y alto.',
+          'Subí niveles de burla (22S) al final de combos que terminan en knockdown fuerte en la esquina.',
+          'No abuses del Super Dash (SD) a distancia media sin asistencia; en rangos altos te lo van a castigar siempre con 2H.'
+        ]
+      },
+      {
+        id: 'tk8-kazuya-king',
+        game: 'Tekken 8',
+        rank: 'Tekken King',
+        character: 'Kazuya Mishima',
+        category: 'Frame Data',
+        title: 'Fundamentos Mishima: EWGF, Castigos y Vórtice 50/50 en Tekken 8',
+        summary: 'Kazuya se basa en el castigo perfecto (Block Punishment) y en imponer uno de los 50/50 más temidos del juego tras derribar al oponente. Acá repasamos los castigos clave de -10 a -15 frames y cómo aplicar presión en Heat.',
+        votes: 87,
+        updatedAt: 'Temporada Actual',
+        accent: 'from-purple-600 to-indigo-500',
+        combos: [
+          { label: 'Launch con Electric Wind God Fist', notation: '6 > 5 > 2 > 3+RP (EWGF) > 6 > 5 > 2 > 3+RP > 3+LP,4 > Heat Burst > 6+4+RP', damage: '78 dmg' },
+          { label: 'Castigo agachado (WS2 Launch)', notation: 'WS2 > 3+LP,4 > 1,2,4,3 > 6+4+RP', damage: '72 dmg' }
+        ],
+        tips: [
+          'Castigá siempre los ataques de -10f con 1,1,2: te deja en ventaja para iniciar tu vórtice con Hellsweep o ff3.',
+          'En estado Heat, Patry / Demon Paw (ff2) tiene muchísimo alcance y empuja al rival hacia el muro.',
+          'Practicar el movimiento en el escenario (Wavedash / Backdash) es más importante que memorizar combos largos.'
+        ]
+      }
+    ];
+
+    // Diccionario de descripciones para el Numpad interactivo
+    const NUMPAD_INFO = {
+      7: { arrow: '↖', title: '7 = Salto Atrás (Up-Back)', desc: 'Salto diagonal hacia atrás. Se usa para retroceder ganando aire o escapar de presión.' },
+      8: { arrow: '↑', title: '8 = Salto Vertical (Up)', desc: 'Salto recto hacia arriba sin desplazamiento horizontal.' },
+      9: { arrow: '↗', title: '9 = Salto Adelante (Up-Forward)', desc: 'Salto diagonal hacia el rival. Base para entradas aéreas (Jump-ins) y Jump Cancels (jc.9).' },
+      4: { arrow: '←', title: '4 = Atrás / Defensa Alta (Back)', desc: 'Caminar hacia atrás y bloquear ataques altos (High) y medios (Mid).' },
+      5: { arrow: '●', title: '5 = Posición Neutral (Neutral)', desc: 'No presionar ninguna dirección y dejar que el stick o pad vuelva al centro.' },
+      6: { arrow: '→', title: '6 = Adelante (Forward)', desc: 'Caminar hacia el oponente. Dos veces (66) suele ejecutar un Dash o carrera.' },
+      1: { arrow: '↙', title: '1 = Abajo + Atrás (Down-Back)', desc: 'Agacharse cubriendo. Bloquea ataques bajos (Low) y altos, pero es vulnerable a Overheads.' },
+      2: { arrow: '↓', title: '2 = Abajo (Down)', desc: 'Agacharse sin cubrir. Base para ataques bajos rápidos como 2L, 2M o 2MK.' },
+      3: { arrow: '↘', title: '3 = Abajo + Adelante (Down-Forward)', desc: 'Diagonal inferior delantera. Punto final del movimiento Dragon Punch (623).' }
+    };
+
+    // Estado de la aplicación
+    let guides = [];
+    let currentGuideId = null;
+
+    // Inicialización
+    window.addEventListener('DOMContentLoaded', () => {
+      loadGuidesFromStorage();
+      populateGameFilters();
+      renderGuides();
+      renderRanksShowcase();
+    });
+
+    function loadGuidesFromStorage() {
+      const saved = localStorage.getItem('steam_fgc_guides_v1');
+      if (saved) {
+        try {
+          guides = JSON.parse(saved);
+        } catch (e) {
+          guides = [...DEFAULT_GUIDES];
+        }
+      } else {
+        guides = [...DEFAULT_GUIDES];
+        saveGuidesToStorage();
+      }
+    }
+
+    function saveGuidesToStorage() {
+      localStorage.setItem('steam_fgc_guides_v1', JSON.stringify(guides));
+      document.getElementById('guides-count-badge').textContent = guides.length;
+    }
+
+    // Cambio de pestañas
+    function switchTab(tabName) {
+      const views = ['explore', 'detail', 'numpad', 'stats'];
+      views.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.add('hidden');
+      });
+
+      const targetView = document.getElementById(`view-${tabName}`);
+      if (targetView) targetView.classList.remove('hidden');
+
+      // Actualizar estilos de pestañas superiores
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.remove('border-steam-blue', 'text-white');
+        btn.classList.add('border-transparent', 'text-steam-muted');
+      });
+
+      const activeTabBtn = document.getElementById(`tab-${tabName === 'detail' ? 'explore' : tabName}`);
+      if (activeTabBtn) {
+        activeTabBtn.classList.remove('border-transparent', 'text-steam-muted');
+        activeTabBtn.classList.add('border-steam-blue', 'text-white');
+      }
+
+      if (tabName === 'stats') renderRanksShowcase();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Llenar selector de juegos y pills rápidos
+    function populateGameFilters() {
+      const gameSelect = document.getElementById('filter-game');
+      const pillsContainer = document.getElementById('quick-game-pills');
+      const uniqueGames = [...new Set(guides.map(g => g.game))];
+
+      const currentSelection = gameSelect.value;
+      gameSelect.innerHTML = '<option value="ALL">Todos los juegos (' + guides.length + ')</option>';
+      uniqueGames.forEach(game => {
+        const opt = document.createElement('option');
+        opt.value = game;
+        opt.textContent = game;
+        gameSelect.appendChild(opt);
+      });
+      if (uniqueGames.includes(currentSelection)) {
+        gameSelect.value = currentSelection;
+      }
+
+      // Pills rápidos
+      pillsContainer.innerHTML = `
+        <span class="text-xs text-steam-muted mr-1">Juegos:</span>
+        <button onclick="setGameFilter('ALL')" class="text-xs px-2.5 py-1 rounded-md bg-steam-darker hover:bg-steam-panel text-steam-text border border-steam-border transition cursor-pointer">Todos</button>
+      `;
+      uniqueGames.forEach(game => {
+        const btn = document.createElement('button');
+        btn.className = 'text-xs px-2.5 py-1 rounded-md bg-steam-darker hover:bg-steam-panel text-steam-blue border border-steam-border transition cursor-pointer';
+        btn.textContent = game;
+        btn.onclick = () => setGameFilter(game);
+        pillsContainer.appendChild(btn);
+      });
+    }
+
+    function setGameFilter(gameName) {
+      document.getElementById('filter-game').value = gameName;
+      renderGuides();
+    }
+
+    function resetFilters() {
+      document.getElementById('search-input').value = '';
+      document.getElementById('filter-game').value = 'ALL';
+      document.getElementById('filter-category').value = 'ALL';
+      renderGuides();
+    }
+
+    // Renderizar tarjetas de guías
+    function renderGuides() {
+      const query = document.getElementById('search-input').value.toLowerCase().trim();
+      const gameFilter = document.getElementById('filter-game').value;
+      const catFilter = document.getElementById('filter-category').value;
+
+      const filtered = guides.filter(g => {
+        const matchesGame = gameFilter === 'ALL' || g.game === gameFilter;
+        const matchesCat = catFilter === 'ALL' || g.category === catFilter;
+        const matchesQuery = !query ||
+          g.title.toLowerCase().includes(query) ||
+          g.game.toLowerCase().includes(query) ||
+          g.character.toLowerCase().includes(query) ||
+          g.rank.toLowerCase().includes(query) ||
+          g.summary.toLowerCase().includes(query);
+        return matchesGame && matchesCat && matchesQuery;
+      });
+
+      const grid = document.getElementById('guides-grid');
+      const empty = document.getElementById('empty-state');
+      document.getElementById('guides-count-badge').textContent = guides.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(guide => `
+        <article onclick="openGuideDetail('${guide.id}')" class="group bg-steam-card hover:bg-steam-cardHover border border-steam-border hover:border-steam-blue rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-200 cursor-pointer flex flex-col justify-between">
+          <div>
+            <!-- Banner superior del juego -->
+            <div class="h-2 bg-gradient-to-r ${guide.accent || 'from-steam-blue to-indigo-600'}"></div>
+            <div class="p-5 space-y-3">
+              <!-- Etiquetas superiores: Juego + Rango -->
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-steam-blue bg-steam-darker px-2.5 py-1 rounded border border-steam-border">
+                  <i class="fa-solid fa-gamepad mr-1"></i> ${escapeHTML(guide.game)}
+                </span>
+                <span class="text-xs font-bold text-amber-300 bg-amber-950/60 border border-amber-500/40 px-2.5 py-1 rounded flex items-center gap-1.5">
+                  <i class="fa-solid fa-medal text-steam-gold"></i> ${escapeHTML(guide.rank)}
+                </span>
+              </div>
+
+              <!-- Título de la Guía -->
+              <h3 class="text-lg font-extrabold text-white group-hover:text-steam-blue transition leading-snug">
+                ${escapeHTML(guide.title)}
+              </h3>
+
+              <!-- Personaje y Categoría -->
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="bg-steam-panel/80 text-white px-2.5 py-0.5 rounded font-semibold">
+                  Main: ${escapeHTML(guide.character)}
+                </span>
+                <span class="bg-steam-darker text-steam-muted px-2.5 py-0.5 rounded border border-steam-border">
+                  ${escapeHTML(guide.category)}
+                </span>
+              </div>
+
+              <!-- Resumen -->
+              <p class="text-sm text-steam-text line-clamp-2 leading-relaxed">
+                ${escapeHTML(guide.summary)}
+              </p>
+            </div>
+          </div>
+
+          <!-- Pie de tarjeta estilo Steam -->
+          <div class="px-5 py-3 bg-steam-darker/70 border-t border-steam-border/70 flex items-center justify-between text-xs text-steam-muted">
+            <div class="flex items-center gap-1 text-steam-gold">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <span class="text-steam-muted ml-1">(${guide.votes || 1})</span>
+            </div>
+            <span class="text-steam-blue font-semibold group-hover:translate-x-0.5 transition">
+              Leer guía completa <i class="fa-solid fa-chevron-right text-[10px] ml-0.5"></i>
+            </span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Traductor visual de secuencias de combos (ej: "2MK > 236HP" -> fichas visuales)
+    function formatComboVisual(notationStr) {
+      const arrowMap = {
+        '7': '↖', '8': '↑', '9': '↗',
+        '4': '←', '5': '●', '6': '→',
+        '1': '↙', '2': '↓', '3': '↘'
+      };
+
+      const steps = notationStr.split('>').map(s => s.trim()).filter(Boolean);
+      return steps.map((step, idx) => {
+        // Detectar números direccionales al inicio o en movimientos especiales
+        let visual = escapeHTML(step);
+        // Reemplazar secuencias comunes por texto + flechas
+        visual = visual.replace(/^([1-9]+)/, (match) => {
+          const arrows = match.split('').map(d => arrowMap[d] || '').join('');
+          return `<span class="text-steam-blue font-bold">${match}</span><span class="text-amber-300 ml-0.5">${arrows}</span>`;
+        });
+
+        const separator = idx < steps.length - 1
+          ? `<span class="text-steam-muted font-bold mx-1 text-xs">▶</span>`
+          : '';
+
+        return `<span class="inline-flex items-center bg-steam-darker border border-steam-border px-2.5 py-1 rounded-md font-mono text-xs sm:text-sm text-white shadow-sm">${visual}</span>${separator}`;
+      }).join('');
+    }
+
+    // Abrir vista detallada de una guía
+    function openGuideDetail(id) {
+      const guide = guides.find(g => g.id === id);
+      if (!guide) return;
+      currentGuideId = id;
+
+      // Cabecera
+      document.getElementById('detail-header').innerHTML = `
+        <div class="h-3 bg-gradient-to-r ${guide.accent || 'from-steam-blue to-indigo-600'}"></div>
+        <div class="p-6 sm:p-8 space-y-4">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="bg-steam-darker text-steam-blue border border-steam-border px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wider">
+              ${escapeHTML(guide.game)}
+            </span>
+            <span class="bg-amber-950/70 text-amber-300 border border-amber-500/40 px-3 py-1 rounded-md text-xs font-bold flex items-center gap-1.5">
+              <i class="fa-solid fa-trophy text-steam-gold"></i> Rango Steam: ${escapeHTML(guide.rank)}
+            </span>
+            <span class="bg-steam-panel text-white px-3 py-1 rounded-md text-xs font-semibold">
+              Personaje Main: ${escapeHTML(guide.character)}
+            </span>
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+            ${escapeHTML(guide.title)}
+          </h1>
+
+          <div class="flex flex-wrap items-center gap-4 text-xs text-steam-muted pt-2 border-t border-steam-border/60">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded bg-steam-blue text-steam-darker font-bold flex items-center justify-center text-[11px]">DC</span>
+              <span>Por <strong class="text-steam-blue">delacolinamaximo-dlc</strong></span>
+            </div>
+            <span>•</span>
+            <span>Categoría: <strong class="text-white">${escapeHTML(guide.category)}</strong></span>
+            <span>•</span>
+            <span>${escapeHTML(guide.updatedAt || 'Guía de la Comunidad')}</span>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('detail-votes-count').textContent = `${guide.votes || 1} valoraciones positivas`;
+      document.getElementById('detail-edit-btn').onclick = () => openEditModal(guide.id);
+      document.getElementById('detail-delete-btn').onclick = () => deleteGuide(guide.id);
+
+      // Contenido principal
+      const combosHTML = (guide.combos && guide.combos.length > 0)
+        ? guide.combos.map((c, idx) => `
+          <div class="bg-steam-darker border border-steam-border rounded-xl p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-sm font-bold text-white flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-steam-panel text-steam-blue text-xs flex items-center justify-center font-mono">${idx + 1}</span>
+                ${escapeHTML(c.label)}
+              </span>
+              <div class="flex items-center gap-2">
+                ${c.damage ? `<span class="text-xs font-mono font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-700/50 px-2 py-0.5 rounded">${escapeHTML(c.damage)}</span>` : ''}
+                <button onclick="copyText('${escapeHTML(c.notation).replace(/'/g, "\\'")}')" class="text-xs text-steam-muted hover:text-steam-blue px-2 py-0.5 rounded border border-steam-border transition" title="Copiar notación">
+                  <i class="fa-regular fa-copy"></i> Copiar
+                </button>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-y-2 pt-1">
+              ${formatComboVisual(c.notation)}
+            </div>
+          </div>
+        `).join('')
+        : '<p class="text-sm text-steam-muted">No se cargaron rutas de combos específicas en esta guía.</p>';
+
+      const tipsHTML = (guide.tips && guide.tips.length > 0)
+        ? guide.tips.map(tip => `
+          <li class="flex items-start gap-3 bg-steam-darker/60 border border-steam-border/80 p-3.5 rounded-lg">
+            <i class="fa-solid fa-circle-check text-steam-blue mt-1"></i>
+            <span class="text-sm text-steam-text leading-relaxed">${escapeHTML(tip)}</span>
+          </li>
+        `).join('')
+        : '<li class="text-sm text-steam-muted">Sin consejos adicionales registrados.</li>';
+
+      document.getElementById('detail-content').innerHTML = `
+        <!-- Sección 1: Plan de Juego -->
+        <div id="sec-overview" class="bg-steam-card border border-steam-border rounded-xl p-6 shadow space-y-3">
+          <h2 class="text-lg font-extrabold text-white border-b border-steam-border pb-2 flex items-center gap-2">
+            <span class="text-steam-blue font-mono">01.</span> Plan de Juego y Estrategia General
+          </h2>
+          <p class="text-sm sm:text-base text-steam-text leading-relaxed whitespace-pre-line">
+            ${escapeHTML(guide.summary)}
+          </p>
+        </div>
+
+        <!-- Sección 2: Combos -->
+        <div id="sec-combos" class="bg-steam-card border border-steam-border rounded-xl p-6 shadow space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-steam-border pb-2">
+            <h2 class="text-lg font-extrabold text-white flex items-center gap-2">
+              <span class="text-steam-blue font-mono">02.</span> Rutas de Combos &amp; Notación
+            </h2>
+            <button onclick="switchTab('numpad')" class="text-xs text-steam-blue hover:underline">
+              ¿Dudas con los números? Ver Numpad
+            </button>
+          </div>
+          <div class="space-y-3">
+            ${combosHTML}
+          </div>
+        </div>
+
+        <!-- Sección 3: Consejos -->
+        <div id="sec-tips" class="bg-steam-card border border-steam-border rounded-xl p-6 shadow space-y-4">
+          <h2 class="text-lg font-extrabold text-white border-b border-steam-border pb-2 flex items-center gap-2">
+            <span class="text-steam-blue font-mono">03.</span> Claves para Subir de Rango en Ranked
+          </h2>
+          <ul class="space-y-2.5">
+            ${tipsHTML}
+          </ul>
+        </div>
+      `;
+
+      switchTab('detail');
+    }
+
+    // Interacción con el Numpad en la pestaña dedicada
+    function selectNumpadKey(num) {
+      document.querySelectorAll('.numpad-key').forEach(k => k.classList.remove('active-key'));
+      const btn = document.getElementById(`nkey-${num}`);
+      if (btn) btn.classList.add('active-key');
+
+      const info = NUMPAD_INFO[num];
+      if (info) {
+        document.getElementById('nd-badge').textContent = `${num} ${info.arrow}`;
+        document.getElementById('nd-title').textContent = info.title;
+        document.getElementById('nd-desc').textContent = info.desc;
+      }
+    }
+
+    // Vitrina de Rangos Steam
+    function renderRanksShowcase() {
+      const container = document.getElementById('ranks-showcase-grid');
+      container.innerHTML = guides.map(g => `
+        <div onclick="openGuideDetail('${g.id}')" class="bg-steam-darker hover:bg-steam-cardHover border border-steam-border hover:border-steam-blue rounded-xl p-4 cursor-pointer transition space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-steam-blue uppercase">${escapeHTML(g.game)}</span>
+            <i class="fa-solid fa-trophy text-steam-gold"></i>
+          </div>
+          <div class="py-2 px-3 rounded-lg bg-gradient-to-r ${g.accent || 'from-steam-panel to-steam-card'} text-white font-extrabold text-center shadow">
+            ${escapeHTML(g.rank)}
+          </div>
+          <div class="text-xs text-steam-text flex items-center justify-between pt-1">
+            <span>Main: <strong class="text-white">${escapeHTML(g.character)}</strong></span>
+            <span class="text-steam-blue">Ver guía →</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Modal Crear / Editar Guía
+    function openCreateModal() {
+      document.getElementById('modal-title').innerHTML = '<i class="fa-solid fa-scroll text-steam-blue"></i> Publicar Nueva Guía de Comunidad';
+      document.getElementById('edit-guide-id').value = '';
+      document.getElementById('guide-form').reset();
+      document.getElementById('guide-modal').classList.remove('hidden');
+    }
+
+    function openEditModal(id) {
+      const g = guides.find(item => item.id === id);
+      if (!g) return;
+
+      document.getElementById('modal-title').innerHTML = '<i class="fa-solid fa-pen-to-square text-steam-blue"></i> Editar Guía';
+      document.getElementById('edit-guide-id').value = g.id;
+      document.getElementById('form-game').value = g.game;
+      document.getElementById('form-rank').value = g.rank;
+      document.getElementById('form-character').value = g.character;
+      document.getElementById('form-category').value = g.category;
+      document.getElementById('form-title').value = g.title;
+      document.getElementById('form-summary').value = g.summary;
+
+      const combosText = (g.combos || []).map(c => `${c.label} | ${c.notation}${c.damage ? ' | ' + c.damage : ''}`).join('\n');
+      document.getElementById('form-combos').value = combosText;
+      document.getElementById('form-tips').value = (g.tips || []).join('\n');
+
+      document.getElementById('guide-modal').classList.remove('hidden');
+    }
+
+    function closeCreateModal() {
+      document.getElementById('guide-modal').classList.add('hidden');
+    }
+
+    function saveGuide(e) {
+      e.preventDefault();
+      const editId = document.getElementById('edit-guide-id').value;
+      const game = document.getElementById('form-game').value.trim();
+      const rank = document.getElementById('form-rank').value.trim();
+      const character = document.getElementById('form-character').value.trim();
+      const category = document.getElementById('form-category').value;
+      const title = document.getElementById('form-title').value.trim();
+      const summary = document.getElementById('form-summary').value.trim();
+
+      const combosRaw = document.getElementById('form-combos').value.trim();
+      const combos = combosRaw
+        ? combosRaw.split('\n').map(line => line.trim()).filter(Boolean).map(line => {
+            const parts = line.split('|').map(p => p.trim());
+            if (parts.length >= 2) {
+              return { label: parts[0], notation: parts[1], damage: parts[2] || '' };
+            }
+            return { label: 'Ruta de Combo', notation: parts[0], damage: '' };
+          })
+        : [];
+
+      const tipsRaw = document.getElementById('form-tips').value.trim();
+      const tips = tipsRaw ? tipsRaw.split('\n').map(t => t.trim()).filter(Boolean) : [];
+
+      const accents = [
+        'from-blue-600 to-cyan-500',
+        'from-emerald-600 to-teal-500',
+        'from-purple-600 to-pink-500',
+        'from-orange-500 to-red-600'
+      ];
+
+      if (editId) {
+        const index = guides.findIndex(g => g.id === editId);
+        if (index !== -1) {
+          guides[index] = {
+            ...guides[index],
+            game, rank, character, category, title, summary, combos, tips,
+            updatedAt: 'Editado recientemente'
+          };
+          saveGuidesToStorage();
+          populateGameFilters();
+          renderGuides();
+          closeCreateModal();
+          openGuideDetail(editId);
+          showToast('Guía actualizada correctamente');
+        }
+      } else {
+        const newGuide = {
+          id: 'guide-' + Date.now(),
+          game, rank, character, category, title, summary, combos, tips,
+          votes: 1,
+          updatedAt: 'Publicado hoy',
+          accent: accents[guides.length % accents.length]
+        };
+        guides.unshift(newGuide);
+        saveGuidesToStorage();
+        populateGameFilters();
+        renderGuides();
+        closeCreateModal();
+        openGuideDetail(newGuide.id);
+        showToast('¡Nueva guía publicada en tu portal!');
+      }
+    }
+
+    function deleteGuide(id) {
+      guides = guides.filter(g => g.id !== id);
+      saveGuidesToStorage();
+      populateGameFilters();
+      renderGuides();
+      switchTab('explore');
+      showToast('Guía eliminada');
+    }
+
+    function upvoteCurrentGuide() {
+      if (!currentGuideId) return;
+      const g = guides.find(item => item.id === currentGuideId);
+      if (g) {
+        g.votes = (g.votes || 0) + 1;
+        saveGuidesToStorage();
+        document.getElementById('detail-votes-count').textContent = `${g.votes} valoraciones positivas`;
+        renderGuides();
+        showToast('¡Voto positivo añadido a la guía!');
+      }
+    }
+
+    function copyGuideSummary() {
+      if (!currentGuideId) return;
+      const g = guides.find(item => item.id === currentGuideId);
+      if (!g) return;
+      const text = `[${g.game} - ${g.rank}] ${g.title} (Main: ${g.character}) — Por delacolinamaximo-dlc`;
+      copyText(text);
+    }
+
+    function copyText(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copiado al portapapeles');
+      } catch (err) {
+        showToast('No se pudo copiar');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function exportGuidesJSON() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(guides, null, 2));
+      const downloadAnchor = document.createElement('a');
+      downloadAnchor.setAttribute("href", dataStr);
+      downloadAnchor.setAttribute("download", "mis-guias-fgc-backup.json");
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+      showToast('Respaldo JSON descargado');
+    }
+
+    function resetDefaultGuides() {
+      guides = [...DEFAULT_GUIDES];
+      saveGuidesToStorage();
+      populateGameFilters();
+      renderGuides();
+      switchTab('explore');
+      showToast('Guías de ejemplo restauradas');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3000);
+    }
+
+    function escapeHTML(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>
